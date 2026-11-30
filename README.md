@@ -80,4 +80,5 @@ gans_realty_sql/         database scripts (00 to 04)
 - Copy `app/src/main/resources/db.properties.example` to `app/src/main/resources/db.properties`, then set `db.url`, `db.user`, and `db.password` to your local MySQL settings. Do not commit the real credentials file.
 - Start the app from the repository root with `cd app && mvn javafx:run`.
 - Java packages: `com.gansrealty.db` for connections, `com.gansrealty.model` for records, `com.gansrealty.dao` for SQL access, and `com.gansrealty.app` for the JavaFX entry point and screens.
+- The Clients tab shows a searchable client table and same-screen form for adding, updating, and deleting clients.
 - To check DAO reads, run `DaoCountDemo.java` using the Java extension in VS Code (not Code Runner). It should print Client 12, Agent 10, Property 12, Listing 12, Appointment 13, and Sale 4 with the supplied seed data.
