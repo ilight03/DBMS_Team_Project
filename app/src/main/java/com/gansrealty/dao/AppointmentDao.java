@@ -12,7 +12,7 @@ import java.util.List;
 
 public class AppointmentDao {
 
-    // Selects every Appointment ordered by AppointmentID; returns the matching records.
+    // Load appointments in ID order and convert the SQL date/time values to Java time types.
     public List<Appointment> findAll() throws SQLException {
         String sql = "SELECT AppointmentID, ClientID, ListingID, ApptDate, StartTime, EndTime "
             + "FROM Appointment ORDER BY AppointmentID";
@@ -33,7 +33,7 @@ public class AppointmentDao {
         return list;
     }
 
-    // Inserts the five appointment fields; returns the generated AppointmentID.
+    // Appointment stores ListingID, not AgentID; the database trigger checks the listing's agent.
     public int insert(Appointment appointment) throws SQLException {
         String sql = "INSERT INTO Appointment "
             + "(ClientID, ListingID, ApptDate, StartTime, EndTime) VALUES (?, ?, ?, ?, ?)";
@@ -54,7 +54,7 @@ public class AppointmentDao {
         }
     }
 
-    // Updates the five appointment fields by AppointmentID; returns the affected row count.
+    // Return the number of changed rows; the database trigger also checks for booking conflicts.
     public int update(Appointment appointment) throws SQLException {
         String sql = "UPDATE Appointment SET ClientID=?, ListingID=?, ApptDate=?, "
             + "StartTime=?, EndTime=? WHERE AppointmentID=?";
@@ -70,7 +70,7 @@ public class AppointmentDao {
         }
     }
 
-    // Deletes the Appointment matching AppointmentID; returns the affected row count.
+    // Delete by primary key and return the number of rows removed.
     public int delete(int appointmentId) throws SQLException {
         String sql = "DELETE FROM Appointment WHERE AppointmentID=?";
         try (Connection c = Database.getConnection();

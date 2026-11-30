@@ -12,7 +12,7 @@ import java.util.List;
 
 public class SaleDao {
 
-    // Selects every Sale ordered by SaleID; returns the matching records.
+    // Load completed sales in ID order.
     public List<Sale> findAll() throws SQLException {
         String sql = "SELECT SaleID, ListingID, BuyerID, SellerID, AgentID, "
             + "FinalSalePrice, SaleDate FROM Sale ORDER BY SaleID";
@@ -34,8 +34,8 @@ public class SaleDao {
         return list;
     }
 
-    // Inserts ListingID, BuyerID, SellerID, AgentID, FinalSalePrice, and SaleDate;
-    // returns the generated SaleID. The database triggers update the listing and property.
+    // The database checks the sale rules and then updates the Listing and Property.
+    // Return the generated SaleID so the screen can report which sale was added.
     public int insert(Sale sale) throws SQLException {
         String sql = "INSERT INTO Sale "
             + "(ListingID, BuyerID, SellerID, AgentID, FinalSalePrice, SaleDate) "

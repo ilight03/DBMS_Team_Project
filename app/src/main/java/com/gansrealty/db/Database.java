@@ -8,6 +8,7 @@ public class Database {
     private static final Properties props = new Properties();
 
     static {
+        // Read the local database settings once when this class is first used.
         try (InputStream in = Database.class.getResourceAsStream("/db.properties")) {
             props.load(in);
         } catch (Exception e) {
@@ -16,6 +17,7 @@ public class Database {
     }
 
     public static Connection getConnection() throws SQLException {
+        // Each DAO call gets its own connection and closes it with try-with-resources.
         return DriverManager.getConnection(
             props.getProperty("db.url"),
             props.getProperty("db.user"),

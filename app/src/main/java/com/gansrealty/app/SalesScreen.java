@@ -217,6 +217,7 @@ public class SalesScreen extends VBox {
                 throw new IllegalArgumentException("Select a sale date.");
             }
 
+            // SellerID comes from the property's current owner; AgentID comes from the listing.
             Sale sale = new Sale(
                 0,
                 listing.listingId(),
@@ -226,6 +227,7 @@ public class SalesScreen extends VBox {
                 finalSalePrice,
                 saleDate);
             int saleId = saleDao.insert(sale);
+            // MySQL triggers mark the listing Sold and transfer property ownership to the buyer.
             refreshChoices();
             refreshTable();
             showInfo("Sale recorded successfully (ID " + saleId + ").");
@@ -253,9 +255,11 @@ public class SalesScreen extends VBox {
     }
 
     private void refreshChoices() throws SQLException {
+        // These maps let the form display and use the owner and agent linked to a listing.
         List<Client> clients = clientDao.findAll();
         List<Agent> agents = agentDao.findAll();
         List<Property> properties = propertyDao.findAll();
+        // Sold and on-hold listings cannot be selected for a new sale.
         List<Listing> activeListings = listingDao.findAll().stream()
             .filter(listing -> "Active".equals(listing.listingStatus()))
             .toList();

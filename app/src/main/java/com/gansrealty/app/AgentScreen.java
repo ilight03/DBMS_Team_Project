@@ -33,6 +33,7 @@ public class AgentScreen extends VBox {
         configureTable();
         getChildren().addAll(agentTable, createForm(), createButtons());
         VBox.setVgrow(agentTable, Priority.ALWAYS);
+        // Keep the selected row so Update and Delete know which AgentID to use.
         agentTable.getSelectionModel().selectedItemProperty().addListener(
             (observable, oldAgent, newAgent) -> {
                 selectedAgent = newAgent;
@@ -169,6 +170,7 @@ public class AgentScreen extends VBox {
             throw new IllegalArgumentException("Name is required.");
         }
 
+        // Optional contact fields are stored as null when left blank.
         String email = emailField.getText().trim();
         if (!email.isEmpty() && !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
             throw new IllegalArgumentException("Enter a valid email address.");

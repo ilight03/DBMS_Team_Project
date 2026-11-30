@@ -12,7 +12,7 @@ import java.util.List;
 
 public class PropertyDao {
 
-    // Selects every Property ordered by PropertyID; returns the matching records.
+    // Load properties in ID order.
     public List<Property> findAll() throws SQLException {
         String sql = "SELECT PropertyID, OwnerID, Street, Unit, City, State, Zip, "
             + "PropertyType, Characteristics FROM Property ORDER BY PropertyID";
@@ -36,7 +36,7 @@ public class PropertyDao {
         return list;
     }
 
-    // Inserts the eight property fields; returns the generated PropertyID.
+    // For a property without a unit, callers must pass an empty string rather than null.
     public int insert(Property property) throws SQLException {
         String sql = "INSERT INTO Property "
             + "(OwnerID, Street, Unit, City, State, Zip, PropertyType, Characteristics) "
@@ -61,7 +61,7 @@ public class PropertyDao {
         }
     }
 
-    // Updates the eight property fields by PropertyID; returns the affected row count.
+    // Update by PropertyID and return the number of rows changed.
     public int update(Property property) throws SQLException {
         String sql = "UPDATE Property SET OwnerID=?, Street=?, Unit=?, City=?, State=?, "
             + "Zip=?, PropertyType=?, Characteristics=? WHERE PropertyID=?";
@@ -80,7 +80,7 @@ public class PropertyDao {
         }
     }
 
-    // Deletes the Property matching PropertyID; returns the affected row count.
+    // Delete by primary key; a listing may prevent this through its foreign key.
     public int delete(int propertyId) throws SQLException {
         String sql = "DELETE FROM Property WHERE PropertyID=?";
         try (Connection c = Database.getConnection();

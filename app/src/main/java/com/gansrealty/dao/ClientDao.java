@@ -7,7 +7,7 @@ import java.util.*;
 
 public class ClientDao {
 
-    // Selects all Client columns ordered by ClientID; returns the matching records.
+    // Load clients in ID order so table refreshes are predictable.
     public List<Client> findAll() throws SQLException {
         String sql = "SELECT ClientID, Name, HomeNo, CellNo, Email FROM Client ORDER BY ClientID";
         List<Client> list = new ArrayList<>();
@@ -22,7 +22,7 @@ public class ClientDao {
         return list;
     }
 
-    // Finds names containing the search text (%name% fills ?); returns the matching records.
+    // The % signs make this a contains search, so part of a name can match.
     public List<Client> searchByName(String name) throws SQLException {
         String sql = "SELECT ClientID, Name, HomeNo, CellNo, Email FROM Client "
             + "WHERE Name LIKE ? ORDER BY ClientID";
@@ -40,7 +40,7 @@ public class ClientDao {
         return list;
     }
 
-    // Inserts Name, HomeNo, CellNo, and Email; returns the generated ClientID.
+    // MySQL creates the ClientID; return it so the screen can select the new row.
     public int insert(Client cl) throws SQLException {
         String sql = "INSERT INTO Client (Name, HomeNo, CellNo, Email) VALUES (?, ?, ?, ?)";
         try (Connection c = Database.getConnection();
@@ -57,7 +57,7 @@ public class ClientDao {
         }
     }
 
-    // Updates Name, HomeNo, CellNo, Email, and ClientID in that order; returns rows affected.
+    // Return the number of changed rows so the screen can detect a missing ClientID.
     public int update(Client cl) throws SQLException {
         String sql = "UPDATE Client SET Name=?, HomeNo=?, CellNo=?, Email=? WHERE ClientID=?";
         try (Connection c = Database.getConnection();
@@ -71,7 +71,7 @@ public class ClientDao {
         }
     }
 
-    // Deletes by ClientID; returns rows affected.
+    // Return 0 if no Client had this ID; foreign keys can reject deleting a referenced client.
     public int delete(int clientId) throws SQLException {
         String sql = "DELETE FROM Client WHERE ClientID=?";
         try (Connection c = Database.getConnection();

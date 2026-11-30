@@ -188,6 +188,7 @@ public class AppointmentScreen extends VBox {
                 apptDate,
                 startTime,
                 endTime);
+            // The database trigger finds the agent through ListingID and rejects overlapping times.
             int appointmentId = appointmentDao.insert(appointment);
             refreshTable();
             showInfo("Appointment added successfully (ID " + appointmentId + ").");

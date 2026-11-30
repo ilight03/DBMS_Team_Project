@@ -12,7 +12,7 @@ import java.util.List;
 
 public class AgentDao {
 
-    // Selects every Agent ordered by AgentID; returns the matching records.
+    // Load agents in ID order so the table stays in a predictable order.
     public List<Agent> findAll() throws SQLException {
         String sql = "SELECT AgentID, Name, PhoneNo, Email FROM Agent ORDER BY AgentID";
         List<Agent> list = new ArrayList<>();
@@ -30,7 +30,7 @@ public class AgentDao {
         return list;
     }
 
-    // Inserts Name, PhoneNo, and Email; returns the generated AgentID.
+    // MySQL creates the AgentID; return it so the screen can identify the new row.
     public int insert(Agent agent) throws SQLException {
         String sql = "INSERT INTO Agent (Name, PhoneNo, Email) VALUES (?, ?, ?)";
         try (Connection c = Database.getConnection();
@@ -48,7 +48,7 @@ public class AgentDao {
         }
     }
 
-    // Updates Name, PhoneNo, and Email by AgentID; returns the affected row count.
+    // Return the number of changed rows so the screen can detect a missing AgentID.
     public int update(Agent agent) throws SQLException {
         String sql = "UPDATE Agent SET Name=?, PhoneNo=?, Email=? WHERE AgentID=?";
         try (Connection c = Database.getConnection();
@@ -61,7 +61,7 @@ public class AgentDao {
         }
     }
 
-    // Deletes the Agent matching AgentID; returns the affected row count.
+    // Return 0 if no Agent had this ID; foreign keys can reject deleting a referenced agent.
     public int delete(int agentId) throws SQLException {
         String sql = "DELETE FROM Agent WHERE AgentID=?";
         try (Connection c = Database.getConnection();

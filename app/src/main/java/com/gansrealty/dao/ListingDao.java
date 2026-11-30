@@ -12,7 +12,7 @@ import java.util.List;
 
 public class ListingDao {
 
-    // Selects every Listing ordered by ListingID; returns the matching records.
+    // Load listings in ID order for the report and appointment/sale choices.
     public List<Listing> findAll() throws SQLException {
         String sql = "SELECT ListingID, PropertyID, AgentID, AskingPrice, ListingDate, "
             + "ListingStatus FROM Listing ORDER BY ListingID";
@@ -33,7 +33,7 @@ public class ListingDao {
         return list;
     }
 
-    // Inserts the five listing fields; returns the generated ListingID.
+    // MySQL calculates ActiveProperty, so only the five stored listing fields are inserted.
     public int insert(Listing listing) throws SQLException {
         String sql = "INSERT INTO Listing "
             + "(PropertyID, AgentID, AskingPrice, ListingDate, ListingStatus) "
@@ -55,7 +55,7 @@ public class ListingDao {
         }
     }
 
-    // Updates the five listing fields by ListingID; returns the affected row count.
+    // Update by ListingID and return the number of rows changed.
     public int update(Listing listing) throws SQLException {
         String sql = "UPDATE Listing SET PropertyID=?, AgentID=?, AskingPrice=?, "
             + "ListingDate=?, ListingStatus=? WHERE ListingID=?";
@@ -71,7 +71,7 @@ public class ListingDao {
         }
     }
 
-    // Deletes the Listing matching ListingID; returns the affected row count.
+    // Delete by primary key; appointments or sales may prevent this through foreign keys.
     public int delete(int listingId) throws SQLException {
         String sql = "DELETE FROM Listing WHERE ListingID=?";
         try (Connection c = Database.getConnection();

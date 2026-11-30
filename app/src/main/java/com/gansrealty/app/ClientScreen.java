@@ -35,6 +35,7 @@ public class ClientScreen extends VBox {
         configureTable();
         getChildren().addAll(createSearchBar(), clientTable, createForm(), createButtons());
         VBox.setVgrow(clientTable, Priority.ALWAYS);
+        // Remember the selected row so Update and Delete use the right ClientID.
         clientTable.getSelectionModel().selectedItemProperty().addListener(
             (observable, oldClient, newClient) -> {
                 selectedClient = newClient;
@@ -152,6 +153,7 @@ public class ClientScreen extends VBox {
             Client client = clientFromForm(0);
             int clientId = clientDao.insert(client);
             refreshTable();
+            // Use the generated ID to select the new row after reloading the table.
             Client addedClient = findClient(clientId);
             if (addedClient != null) {
                 clientTable.getSelectionModel().select(addedClient);
@@ -224,10 +226,12 @@ public class ClientScreen extends VBox {
 
     private String optionalText(TextField field) {
         String value = field.getText().trim();
+        // The database columns are optional, so blank fields are stored as null.
         return value.isEmpty() ? null : value;
     }
 
     private void refreshTable() throws SQLException {
+        // An empty search shows all clients; otherwise the DAO searches names containing this text.
         String name = searchField.getText().trim();
         List<Client> clients = name.isEmpty()
             ? clientDao.findAll()

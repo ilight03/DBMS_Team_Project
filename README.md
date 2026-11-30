@@ -84,4 +84,5 @@ gans_realty_sql/         database scripts (00 to 04)
 - The Agents tab shows an agent table and same-screen form for adding, updating, and deleting agents.
 - The Listings Report tab joins Listing, Property, and Agent. The Agent Stats tab groups listings by agent.
 - The Appointments tab lets you select a Client and Listing and add/view appointments; MySQL reports overlapping-agent booking errors.
+- The Sales tab records and displays sales. It only offers Active listings, uses the property's current OwnerID as SellerID, and takes AgentID from the selected Listing. After a successful sale, MySQL marks the Listing Sold and updates the Property owner.
 - To check DAO reads, run `DaoCountDemo.java` using the Java extension in VS Code (not Code Runner). It should print Client 12, Agent 10, Property 12, Listing 12, Appointment 13, and Sale 4 with the supplied seed data.

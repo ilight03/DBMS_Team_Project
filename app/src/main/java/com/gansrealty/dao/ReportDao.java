@@ -12,7 +12,7 @@ import java.util.List;
 
 public class ReportDao {
 
-    // Joins Listing, Property, and Agent; returns listing address, agent, price, and status.
+    // Join the related tables so each report row includes the property address and agent name.
     public List<ListingReport> findListingReports() throws SQLException {
         String sql = "SELECT l.ListingID, "
             + "CONCAT(p.Street, IF(p.Unit = '', '', CONCAT(' Unit ', p.Unit)), "
@@ -38,7 +38,7 @@ public class ReportDao {
         return list;
     }
 
-    // Left-joins Listing and groups by Agent; returns each agent's listing count, including zero.
+    // LEFT JOIN keeps agents with no listings; GROUP BY gives one count per agent.
     public List<AgentListingCount> findAgentListingCounts() throws SQLException {
         String sql = "SELECT a.AgentID, a.Name AS AgentName, COUNT(l.ListingID) AS ListingCount "
             + "FROM Agent a "
