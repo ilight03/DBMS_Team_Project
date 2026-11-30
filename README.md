@@ -30,13 +30,13 @@ Run these files in MySQL Workbench, **in this order**, from `gans_realty_sql/`:
 To reset your data to a clean state at any time, re-run `01`, `02`, `03`.
 
 ## Running the app
-1. In VS Code, **File > Open Folder** and choose the `app` folder (the one containing `pom.xml`).
-2. Wait for "Java: Ready" in the bottom bar. The first time, Maven downloads the MySQL driver.
-3. Open `ClientDemo.java` and click the **Run** link above `main`.
+From the repository root, run:
 
-Do **not** use the Code Runner button (the triangle in the top-right corner). It compiles one file alone and fails with "package does not exist."
+```sh
+cd app && mvn javafx:run
+```
 
-Connection settings are in `app/src/main/resources/db.properties` (user `gans_app`, password `group7`). This is a local class-project password only.
+This launches the JavaFX `MainApp`. Do not use the Code Runner button; it compiles one file alone and can fail with "package does not exist."
 
 ## Database rules the app must respect (for Josue)
 1. **Unit:** for a house with no unit, send an empty string `''`, never NULL. NULL breaks the duplicate-address rule.
@@ -73,3 +73,11 @@ app/                     Java project (open this folder)
   src/main/resources/db.properties
 gans_realty_sql/         database scripts (00 to 04)
 ```
+
+## Java app
+- Prerequisites: JDK 21, Maven, and MySQL 8.4.
+- Initialize the database by running `gans_realty_sql/00_setup.sql`, `01_schema.sql`, `02_seed.sql`, then `03_triggers.sql`, in that order.
+- Copy `app/src/main/resources/db.properties.example` to `app/src/main/resources/db.properties`, then set `db.url`, `db.user`, and `db.password` to your local MySQL settings. Do not commit the real credentials file.
+- Start the app from the repository root with `cd app && mvn javafx:run`.
+- Java packages: `com.gansrealty.db` for connections, `com.gansrealty.model` for records, `com.gansrealty.dao` for SQL access, and `com.gansrealty.app` for the JavaFX entry point and screens.
+- To check DAO reads, run `DaoCountDemo.java` using the Java extension in VS Code (not Code Runner). It should print Client 12, Agent 10, Property 12, Listing 12, Appointment 13, and Sale 4 with the supplied seed data.
