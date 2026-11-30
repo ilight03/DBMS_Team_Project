@@ -81,4 +81,6 @@ gans_realty_sql/         database scripts (00 to 04)
 - Start the app from the repository root with `cd app && mvn javafx:run`.
 - Java packages: `com.gansrealty.db` for connections, `com.gansrealty.model` for records, `com.gansrealty.dao` for SQL access, and `com.gansrealty.app` for the JavaFX entry point and screens.
 - The Clients tab shows a searchable client table and same-screen form for adding, updating, and deleting clients.
+- The Agents tab shows an agent table and same-screen form for adding, updating, and deleting agents.
+- The Listings Report tab joins Listing, Property, and Agent. The Agent Stats tab groups listings by agent.
 - To check DAO reads, run `DaoCountDemo.java` using the Java extension in VS Code (not Code Runner). It should print Client 12, Agent 10, Property 12, Listing 12, Appointment 13, and Sale 4 with the supplied seed data.
