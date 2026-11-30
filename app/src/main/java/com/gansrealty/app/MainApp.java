@@ -14,14 +14,17 @@ public class MainApp extends Application {
         Tab agentsTab = new Tab("Agents", new AgentScreen());
         Tab listingsReportTab = new Tab("Listings Report", new ListingsReportScreen());
         Tab agentStatsTab = new Tab("Agent Stats", new AgentStatsScreen());
+        Tab appointmentsTab = new Tab("Appointments", new AppointmentScreen());
         clientsTab.setClosable(false);
         agentsTab.setClosable(false);
         listingsReportTab.setClosable(false);
         agentStatsTab.setClosable(false);
+        appointmentsTab.setClosable(false);
         tabs.getTabs().add(clientsTab);
         tabs.getTabs().add(agentsTab);
         tabs.getTabs().add(listingsReportTab);
         tabs.getTabs().add(agentStatsTab);
+        tabs.getTabs().add(appointmentsTab);
         Scene scene = new Scene(tabs, 1000, 700);
         stage.setTitle("Gans Realty");
         stage.setScene(scene);
