@@ -1,6 +1,5 @@
 package com.gansrealty.app;
 
-import com.gansrealty.model.Client;
 import com.gansrealty.dao.ClientDao;
 
 public class ClientDemo {
