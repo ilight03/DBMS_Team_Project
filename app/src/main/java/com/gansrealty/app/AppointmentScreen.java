@@ -41,6 +41,7 @@ public class AppointmentScreen extends VBox {
     public AppointmentScreen() {
         setSpacing(10);
         setPadding(new Insets(12));
+        getStyleClass().add("screen");
         configureTable();
         configureChoices();
         getChildren().addAll(appointmentTable, createForm(), createButtons());

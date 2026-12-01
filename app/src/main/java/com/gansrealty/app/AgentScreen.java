@@ -30,6 +30,7 @@ public class AgentScreen extends VBox {
     public AgentScreen() {
         setSpacing(10);
         setPadding(new Insets(12));
+        getStyleClass().add("screen");
         configureTable();
         getChildren().addAll(agentTable, createForm(), createButtons());
         VBox.setVgrow(agentTable, Priority.ALWAYS);

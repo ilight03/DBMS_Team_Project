@@ -54,6 +54,7 @@ public class SalesScreen extends VBox {
     public SalesScreen() {
         setSpacing(10);
         setPadding(new Insets(12));
+        getStyleClass().add("screen");
         configureTable();
         configureChoices();
         listingCombo.valueProperty().addListener((observable, oldListing, newListing) ->

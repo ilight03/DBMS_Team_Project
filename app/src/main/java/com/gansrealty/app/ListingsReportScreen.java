@@ -23,6 +23,7 @@ public class ListingsReportScreen extends VBox {
     public ListingsReportScreen() {
         setSpacing(10);
         setPadding(new Insets(12));
+        getStyleClass().add("screen");
         configureTable();
         getChildren().add(reportTable);
         VBox.setVgrow(reportTable, Priority.ALWAYS);

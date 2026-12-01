@@ -32,6 +32,7 @@ public class ClientScreen extends VBox {
     public ClientScreen() {
         setSpacing(10);
         setPadding(new Insets(12));
+        getStyleClass().add("screen");
         configureTable();
         getChildren().addAll(createSearchBar(), clientTable, createForm(), createButtons());
         VBox.setVgrow(clientTable, Priority.ALWAYS);

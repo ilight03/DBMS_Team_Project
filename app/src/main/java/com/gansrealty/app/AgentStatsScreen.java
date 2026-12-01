@@ -22,6 +22,7 @@ public class AgentStatsScreen extends VBox {
     public AgentStatsScreen() {
         setSpacing(10);
         setPadding(new Insets(12));
+        getStyleClass().add("screen");
         configureTable();
         getChildren().add(statsTable);
         VBox.setVgrow(statsTable, Priority.ALWAYS);
