@@ -38,7 +38,7 @@ cd app && mvn javafx:run
 
 This launches the JavaFX `MainApp`. Do not use the Code Runner button; it compiles one file alone and can fail with "package does not exist."
 
-## Database rules the app must respect (for Josue)
+## Database rules the app must respect
 1. **Unit:** for a house with no unit, send an empty string `''`, never NULL. NULL breaks the duplicate-address rule.
 2. **Listing.ActiveProperty** is calculated by MySQL. Never include it in an INSERT or UPDATE.
 3. **ListingStatus** must be exactly `Active`, `On Hold` or `Sold`.
@@ -77,7 +77,7 @@ gans_realty_sql/         database scripts (00 to 04)
 ## Java app
 - Prerequisites: JDK 21, Maven, and MySQL 8.4.
 - Initialize the database by running `gans_realty_sql/00_setup.sql`, `01_schema.sql`, `02_seed.sql`, then `03_triggers.sql`, in that order.
-- Copy `app/src/main/resources/db.properties.example` to `app/src/main/resources/db.properties`, then set `db.url`, `db.user`, and `db.password` to your local MySQL settings. Do not commit the real credentials file.
+- Copy `app/src/main/resources/db.properties.example` to `app/src/main/resources/db.properties`, then set `db.url`, `db.user`, and `db.password` to your local MySQL settings. Best to not commit the real credentials file.
 - Start the app from the repository root with `cd app && mvn javafx:run`.
 - Java packages: `com.gansrealty.db` for connections, `com.gansrealty.model` for records, `com.gansrealty.dao` for SQL access, and `com.gansrealty.app` for the JavaFX entry point and screens.
 - The Clients tab shows a searchable client table and same-screen form for adding, updating, and deleting clients.
