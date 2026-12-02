@@ -23,7 +23,7 @@ Run these files in MySQL Workbench, **in this order**, from `gans_realty_sql/`:
 | 3 | `02_seed.sql` | Loads sample data. |
 | 4 | `03_triggers.sql` | Creates 4 triggers. Must come after the seed. |
 
-`04_tests.sql` is for demos and screenshots only. It is not part of setup.
+`04_tests.sql` and `demoScripts` is for demos and screenshots only. It is not part of setup.
 
 **Check it worked:** row counts should be Client 12, Agent 10, Property 12, Listing 12, Appointment 13, Sale 4, and `SHOW TRIGGERS;` should list four.
 
