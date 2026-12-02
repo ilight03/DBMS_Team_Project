@@ -27,14 +27,18 @@ public class ClientScreen extends VBox {
     private final TextField homeNoField = new TextField();
     private final TextField cellNoField = new TextField();
     private final TextField emailField = new TextField();
+    private final Label statusLabel = new Label();
     private Client selectedClient;
 
     public ClientScreen() {
         setSpacing(10);
         setPadding(new Insets(12));
         getStyleClass().add("screen");
+        statusLabel.getStyleClass().add("status-message");
+        statusLabel.setManaged(false);
+        statusLabel.setVisible(false);
         configureTable();
-        getChildren().addAll(createSearchBar(), clientTable, createForm(), createButtons());
+        getChildren().addAll(createSearchBar(), clientTable, createForm(), createButtons(), statusLabel);
         VBox.setVgrow(clientTable, Priority.ALWAYS);
         // Remember the selected row so Update and Delete use the right ClientID.
         clientTable.getSelectionModel().selectedItemProperty().addListener(
@@ -266,14 +270,15 @@ public class ClientScreen extends VBox {
     }
 
     private void showInfo(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Gans Realty");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        statusLabel.setText(message);
+        statusLabel.setManaged(true);
+        statusLabel.setVisible(true);
     }
 
     private void showError(Exception ex) {
+        statusLabel.setText("");
+        statusLabel.setVisible(false);
+        statusLabel.setManaged(false);
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Gans Realty");
         alert.setHeaderText("Unable to complete the operation");

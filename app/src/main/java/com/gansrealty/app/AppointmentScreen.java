@@ -37,14 +37,18 @@ public class AppointmentScreen extends VBox {
     private final DatePicker apptDatePicker = new DatePicker(LocalDate.now());
     private final TextField startTimeField = new TextField();
     private final TextField endTimeField = new TextField();
+    private final Label statusLabel = new Label();
 
     public AppointmentScreen() {
         setSpacing(10);
         setPadding(new Insets(12));
         getStyleClass().add("screen");
+        statusLabel.getStyleClass().add("status-message");
+        statusLabel.setManaged(false);
+        statusLabel.setVisible(false);
         configureTable();
         configureChoices();
-        getChildren().addAll(appointmentTable, createForm(), createButtons());
+        getChildren().addAll(appointmentTable, createForm(), createButtons(), statusLabel);
         VBox.setVgrow(appointmentTable, Priority.ALWAYS);
 
         try {
@@ -211,14 +215,15 @@ public class AppointmentScreen extends VBox {
     }
 
     private void showInfo(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Gans Realty");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        statusLabel.setText(message);
+        statusLabel.setManaged(true);
+        statusLabel.setVisible(true);
     }
 
     private void showError(Exception ex) {
+        statusLabel.setText("");
+        statusLabel.setVisible(false);
+        statusLabel.setManaged(false);
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Gans Realty");
         alert.setHeaderText("Unable to complete the operation");

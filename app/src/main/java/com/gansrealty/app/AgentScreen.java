@@ -25,14 +25,18 @@ public class AgentScreen extends VBox {
     private final TextField nameField = new TextField();
     private final TextField phoneNoField = new TextField();
     private final TextField emailField = new TextField();
+    private final Label statusLabel = new Label();
     private Agent selectedAgent;
 
     public AgentScreen() {
         setSpacing(10);
         setPadding(new Insets(12));
         getStyleClass().add("screen");
+        statusLabel.getStyleClass().add("status-message");
+        statusLabel.setManaged(false);
+        statusLabel.setVisible(false);
         configureTable();
-        getChildren().addAll(agentTable, createForm(), createButtons());
+        getChildren().addAll(agentTable, createForm(), createButtons(), statusLabel);
         VBox.setVgrow(agentTable, Priority.ALWAYS);
         // Keep the selected row so Update and Delete know which AgentID to use.
         agentTable.getSelectionModel().selectedItemProperty().addListener(
@@ -214,14 +218,15 @@ public class AgentScreen extends VBox {
     }
 
     private void showInfo(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Gans Realty");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        statusLabel.setText(message);
+        statusLabel.setManaged(true);
+        statusLabel.setVisible(true);
     }
 
     private void showError(Exception ex) {
+        statusLabel.setText("");
+        statusLabel.setVisible(false);
+        statusLabel.setManaged(false);
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Gans Realty");
         alert.setHeaderText("Unable to complete the operation");

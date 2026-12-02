@@ -47,6 +47,7 @@ public class SalesScreen extends VBox {
     private final Label agentLabel = new Label("Select a listing");
     private final TextField salePriceField = new TextField();
     private final DatePicker saleDatePicker = new DatePicker(LocalDate.now());
+    private final Label statusLabel = new Label();
     private Map<Integer, Property> propertiesById = Map.of();
     private Map<Integer, Client> clientsById = Map.of();
     private Map<Integer, Agent> agentsById = Map.of();
@@ -55,11 +56,14 @@ public class SalesScreen extends VBox {
         setSpacing(10);
         setPadding(new Insets(12));
         getStyleClass().add("screen");
+        statusLabel.getStyleClass().add("status-message");
+        statusLabel.setManaged(false);
+        statusLabel.setVisible(false);
         configureTable();
         configureChoices();
         listingCombo.valueProperty().addListener((observable, oldListing, newListing) ->
             updateListingDetails(newListing));
-        getChildren().addAll(saleTable, createForm(), createButtons());
+        getChildren().addAll(saleTable, createForm(), createButtons(), statusLabel);
         VBox.setVgrow(saleTable, Priority.ALWAYS);
 
         try {
@@ -282,14 +286,15 @@ public class SalesScreen extends VBox {
     }
 
     private void showInfo(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Gans Realty");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        statusLabel.setText(message);
+        statusLabel.setManaged(true);
+        statusLabel.setVisible(true);
     }
 
     private void showError(Exception ex) {
+        statusLabel.setText("");
+        statusLabel.setVisible(false);
+        statusLabel.setManaged(false);
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Gans Realty");
         alert.setHeaderText("Unable to complete the operation");

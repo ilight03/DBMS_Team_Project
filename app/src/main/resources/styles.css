@@ -67,6 +67,12 @@
     -fx-text-fill: #34443a;
 }
 
+.status-message {
+    -fx-text-fill: #214b38;
+    -fx-font-weight: bold;
+    -fx-padding: 2px 0 0 0;
+}
+
 .button {
     -fx-background-color: #315d46;
     -fx-background-radius: 5px;
