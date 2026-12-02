@@ -13,7 +13,6 @@ import java.util.List;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -215,20 +214,19 @@ public class AppointmentScreen extends VBox {
     }
 
     private void showInfo(String message) {
+        statusLabel.getStyleClass().remove("status-error");
         statusLabel.setText(message);
         statusLabel.setManaged(true);
         statusLabel.setVisible(true);
     }
 
     private void showError(Exception ex) {
-        statusLabel.setText("");
-        statusLabel.setVisible(false);
-        statusLabel.setManaged(false);
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Gans Realty");
-        alert.setHeaderText("Unable to complete the operation");
         String message = ex.getMessage();
-        alert.setContentText(message == null || message.isBlank() ? ex.toString() : message);
-        alert.showAndWait();
+        statusLabel.setText(message == null || message.isBlank() ? ex.toString() : message);
+        if (!statusLabel.getStyleClass().contains("status-error")) {
+            statusLabel.getStyleClass().add("status-error");
+        }
+        statusLabel.setManaged(true);
+        statusLabel.setVisible(true);
     }
 }

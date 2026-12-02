@@ -73,6 +73,10 @@
     -fx-padding: 2px 0 0 0;
 }
 
+.status-error {
+    -fx-text-fill: #a12622;
+}
+
 .button {
     -fx-background-color: #315d46;
     -fx-background-radius: 5px;
